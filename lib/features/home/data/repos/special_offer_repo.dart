@@ -6,10 +6,10 @@ import 'package:http/http.dart' as http;
 import 'package:project/core/api/api.dart';
 import 'package:project/core/error/failure.dart';
 import 'package:project/core/services/error_handler.dart';
-import 'package:project/features/home/data/models/books_model.dart';
+import 'package:project/features/home/data/models/special_offer_model.dart';
 
-class BooksRepo {
-  Future<Either<Failure, List<BooksModel>>> getBooks() async {
+class SpecialOfferRepo {
+  Future<Either<Failure, List<SpecialOfferModel>>> getBooks() async {
     try {
       final response = await http.get(
         Uri.parse(Api.books),
@@ -18,7 +18,7 @@ class BooksRepo {
       if (response.statusCode == 200) {
         final List data = jsonDecode(response.body);
 
-        return Right(data.map((e) => BooksModel.fromJson(e)).toList());
+        return Right(data.map((e) => SpecialOfferModel.fromJson(e)).toList());
       } else {
         final data = jsonDecode(response.body);
         return Left(ServerFailue(message: parseDjangoError(data)));

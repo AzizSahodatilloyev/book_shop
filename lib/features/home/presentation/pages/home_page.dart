@@ -5,7 +5,7 @@ import 'package:project/core/assets/app_icons.dart';
 import 'package:project/core/assets/app_images.dart';
 import 'package:project/core/theme/app_colors.dart';
 import 'package:project/core/widgets/app_buttons.dart';
-import 'package:project/features/home/presentation/cubit/home_cubit.dart';
+import 'package:project/features/home/presentation/cubit/special_offer_cubit.dart';
 import 'package:project/features/home/presentation/pages/author_list_page.dart';
 import 'package:project/features/home/presentation/pages/vendors_page.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
@@ -57,7 +57,7 @@ class _HomePageState extends State<HomePage> {
   @override
   void initState() {
     super.initState();
-    context.read<HomeCubit>().getBooks();  
+    context.read<SpecialOfferCubit>().getBooks();  
   }
 
   @override

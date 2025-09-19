@@ -125,7 +125,7 @@ class _NewResetPassword1State extends State<NewResetPassword1> {
 class NewResetPassword2 extends StatefulWidget {
   final TextEditingController confirmPasswordController;
 
-  NewResetPassword2({super.key, required this.confirmPasswordController});
+  const NewResetPassword2({super.key, required this.confirmPasswordController});
 
   @override
   State<NewResetPassword2> createState() => _NewResetPassword2State();

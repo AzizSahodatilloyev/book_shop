@@ -12,7 +12,7 @@ import 'package:project/features/auth/presentation/pages/forgot_password_page.da
 import 'package:project/features/auth/presentation/pages/signup_page.dart';
 import 'package:project/features/auth/presentation/widgets/login_formfields.dart';
 import 'package:project/features/auth/presentation/widgets/login_through.dart';
-import 'package:project/features/home/presentation/cubit/home_cubit.dart';
+import 'package:project/features/home/presentation/cubit/special_offer_cubit.dart';
 import 'package:project/main_page.dart';
 
 class LoginPage extends StatefulWidget {
@@ -178,7 +178,7 @@ class _LoginPageState extends State<LoginPage> {
                           context,
                           MaterialPageRoute(
                             builder: (_) => BlocProvider(
-                              create: (context) => HomeCubit(),
+                              create: (context) => SpecialOfferCubit(),
                               child: const MainPage(),
                             ),
                           ),

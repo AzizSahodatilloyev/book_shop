@@ -8,7 +8,7 @@ class LogOut extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return SizedBox(
       height: 320,
       width: double.infinity,
       child: Padding(

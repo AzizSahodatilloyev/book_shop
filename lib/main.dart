@@ -1,12 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:project/features/auth/cubit/auth_cubit.dart';
+import 'package:project/features/home/presentation/cubit/special_offer_cubit.dart';
 import 'package:project/features/onboarding/presentation/pages/splash_page.dart';
 
 void main() {
   runApp(
     MultiBlocProvider(
-      providers: [BlocProvider<AuthCubit>(create: (_) => AuthCubit())],
+      providers: [
+        BlocProvider<AuthCubit>(create: (_) => AuthCubit()),
+        BlocProvider<SpecialOfferCubit>(
+          create: (context) => SpecialOfferCubit(),
+        ),
+      ],
       child: const MyApp(),
     ),
   );

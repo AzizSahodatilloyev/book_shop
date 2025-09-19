@@ -1,4 +1,4 @@
-class BooksModel {
+class SpecialOfferModel {
   final int id;
   final String title;
   final double price;
@@ -20,7 +20,7 @@ class BooksModel {
   final double discount;
   final bool topOfWeek;
 
-  BooksModel({
+  SpecialOfferModel({
     required this.id,
     required this.title,
     required this.price,
@@ -43,8 +43,8 @@ class BooksModel {
     required this.topOfWeek,
   });
 
-  factory BooksModel.fromJson(Map<String, dynamic> json) {
-    return BooksModel(
+  factory SpecialOfferModel.fromJson(Map<String, dynamic> json) {
+    return SpecialOfferModel(
       id: json['id'] ?? -1,
       title: json['title'] ?? '',
       price: json['price'] ?? 0,
