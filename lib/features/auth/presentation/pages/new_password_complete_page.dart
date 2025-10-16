@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:project/core/assets/app_images.dart';
+import 'package:project/core/routes/app_pages.dart';
 import 'package:project/core/widgets/app_buttons.dart';
-import 'package:project/features/auth/presentation/pages/login_page.dart';
 
 class NewPasswordCompletePage extends StatelessWidget {
   const NewPasswordCompletePage({super.key});
@@ -43,9 +43,9 @@ class NewPasswordCompletePage extends StatelessWidget {
               SizedBox(height: 40),
               AuthButton(
                 onPressed: () {
-                  Navigator.pushAndRemoveUntil(
+                  Navigator.pushNamedAndRemoveUntil(
                     context,
-                    MaterialPageRoute(builder: (context) => LoginPage()),
+                    AppPages.logIn,
                     (route) => false,
                   );
                 },

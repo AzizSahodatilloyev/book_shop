@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:project/core/assets/app_icons.dart';
+import 'package:project/core/routes/app_pages.dart';
 import 'package:project/core/widgets/app_buttons.dart';
 import 'package:project/features/auth/cubit/auth_cubit.dart';
 import 'package:project/features/auth/cubit/auth_state.dart';
-import 'package:project/features/auth/presentation/pages/reset_verification_page.dart';
 import 'package:project/features/auth/presentation/widgets/reset_password_formfield.dart';
 
 class ResetPasswordPage extends StatefulWidget {
@@ -39,14 +39,10 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
             ).showSnackBar(SnackBar(content: Text(state.error)));
           }
           if (state is AuthSuccess) {
-            Navigator.push(
+            Navigator.pushNamed(
               context,
-              MaterialPageRoute(
-                builder: (context) => BlocProvider(
-                  create: (context) => AuthCubit(),
-                  child: ResetVerificationPage(verifiedEmail: _emailController),
-                ),
-              ),
+              AppPages.resetVerification,
+              arguments: _emailController,
             );
           }
         },

@@ -1,21 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:project/features/auth/cubit/auth_cubit.dart';
-import 'package:project/features/home/presentation/cubit/special_offer_cubit.dart';
-import 'package:project/features/onboarding/presentation/pages/splash_page.dart';
+import 'package:project/core/di/injection.dart';
+import 'package:project/core/routes/app_pages.dart';
+import 'package:project/core/routes/app_routes.dart';
 
-void main() {
-  runApp(
-    MultiBlocProvider(
-      providers: [
-        BlocProvider<AuthCubit>(create: (_) => AuthCubit()),
-        BlocProvider<SpecialOfferCubit>(
-          create: (context) => SpecialOfferCubit(),
-        ),
-      ],
-      child: const MyApp(),
-    ),
-  );
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await configureDependecies();
+  runApp(const MyApp());
 }
 
 class MyApp extends StatelessWidget {
@@ -28,7 +19,8 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
       ),
-      home: SplashPage(),
+      onGenerateRoute: AppRoutes.onGenerateRoute,
+      initialRoute: AppPages.splash,
     );
   }
 }

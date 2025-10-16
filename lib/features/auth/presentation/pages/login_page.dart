@@ -4,16 +4,13 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:project/core/assets/app_icons.dart';
 import 'package:project/core/assets/app_images.dart';
+import 'package:project/core/routes/app_pages.dart';
 import 'package:project/core/theme/app_colors.dart';
 import 'package:project/core/widgets/app_buttons.dart';
 import 'package:project/features/auth/cubit/auth_cubit.dart';
 import 'package:project/features/auth/cubit/auth_state.dart';
-import 'package:project/features/auth/presentation/pages/forgot_password_page.dart';
-import 'package:project/features/auth/presentation/pages/signup_page.dart';
 import 'package:project/features/auth/presentation/widgets/login_formfields.dart';
 import 'package:project/features/auth/presentation/widgets/login_through.dart';
-import 'package:project/features/home/presentation/cubit/special_offer_cubit.dart';
-import 'package:project/main_page.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -79,9 +76,9 @@ class _LoginPageState extends State<LoginPage> {
                 ScaffoldMessenger.of(
                   context,
                 ).showSnackBar(SnackBar(content: Text(state.message)));
-                Navigator.pushAndRemoveUntil(
+                Navigator.pushNamedAndRemoveUntil(
                   context,
-                  MaterialPageRoute(builder: (context) => const MainPage()),
+                  AppPages.home,
                   (route) => false,
                 );
               }
@@ -146,15 +143,7 @@ class _LoginPageState extends State<LoginPage> {
                   SizedBox(height: 16),
                   InkWell(
                     onTap: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => BlocProvider(
-                            create: (context) => AuthCubit(),
-                            child: ForgotPasswordPage(),
-                          ),
-                        ),
-                      );
+                      Navigator.pushNamed(context, AppPages.forgotPassword);
                     },
                     child: Text(
                       'Forgot Password?',
@@ -174,14 +163,9 @@ class _LoginPageState extends State<LoginPage> {
                         ).showSnackBar(SnackBar(content: Text(state.error)));
                       }
                       if (state is AuthSuccess) {
-                        Navigator.pushAndRemoveUntil(
+                        Navigator.pushNamedAndRemoveUntil(
                           context,
-                          MaterialPageRoute(
-                            builder: (_) => BlocProvider(
-                              create: (context) => SpecialOfferCubit(),
-                              child: const MainPage(),
-                            ),
-                          ),
+                          AppPages.home,
                           (_) => false,
                         );
                       }
@@ -225,15 +209,7 @@ class _LoginPageState extends State<LoginPage> {
                               ),
                               recognizer: TapGestureRecognizer()
                                 ..onTap = () {
-                                  Navigator.push(
-                                    context,
-                                    MaterialPageRoute(
-                                      builder: (context) => BlocProvider(
-                                        create: (context) => AuthCubit(),
-                                        child: SignupPage(),
-                                      ),
-                                    ),
-                                  );
+                                  Navigator.pushNamed(context, AppPages.signUp);
                                 },
                             ),
                           ],

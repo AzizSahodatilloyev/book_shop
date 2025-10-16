@@ -4,14 +4,14 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:pinput/pinput.dart';
 import 'package:project/core/assets/app_icons.dart';
+import 'package:project/core/routes/app_pages.dart';
 import 'package:project/core/theme/app_colors.dart';
 import 'package:project/core/widgets/custom_keyboard.dart';
 import 'package:project/features/auth/cubit/auth_cubit.dart';
 import 'package:project/features/auth/cubit/auth_state.dart';
-import 'package:project/features/auth/presentation/pages/new_passsword_page.dart';
 
 class ResetVerificationPage extends StatefulWidget {
-  final TextEditingController verifiedEmail;
+  final String verifiedEmail;
   const ResetVerificationPage({super.key, required this.verifiedEmail});
 
   @override
@@ -91,7 +91,7 @@ class _VerificationPageState extends State<ResetVerificationPage> {
                         ),
                         children: [
                           TextSpan(
-                            text: widget.verifiedEmail.text,
+                            text: widget.verifiedEmail,
                             style: TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.w400,
@@ -128,16 +128,10 @@ class _VerificationPageState extends State<ResetVerificationPage> {
                           context,
                         ).showSnackBar(SnackBar(content: Text(state.message)));
 
-                        Navigator.push(
+                        Navigator.pushNamed(
                           context,
-                          MaterialPageRoute(
-                            builder: (context) => BlocProvider(
-                              create: (context) => AuthCubit(),
-                              child: NewPassswordPage(
-                                resetToken: state.message,
-                              ),
-                            ),
-                          ),
+                          AppPages.newPassword,
+                          arguments: state.message,
                         );
                       }
                     }
@@ -146,7 +140,7 @@ class _VerificationPageState extends State<ResetVerificationPage> {
                     return Pinput(
                       onCompleted: (pin) =>
                           context.read<AuthCubit>().verifyForgotPassword(
-                            email: widget.verifiedEmail.text,
+                            email: widget.verifiedEmail,
                             otp: pin,
                           ),
                       controller: pinputController,

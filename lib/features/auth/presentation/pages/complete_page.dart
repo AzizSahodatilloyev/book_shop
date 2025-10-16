@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:project/core/assets/app_images.dart';
+import 'package:project/core/routes/app_pages.dart';
 import 'package:project/core/widgets/app_buttons.dart';
-import 'package:project/features/auth/presentation/pages/login_page.dart';
 
 class CompletePage extends StatefulWidget {
   const CompletePage({super.key});
@@ -48,10 +48,7 @@ class _CompletePageState extends State<CompletePage> {
               SizedBox(height: 40),
               AuthButton(
                 onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(builder: (context) => LoginPage()),
-                  );
+                  Navigator.pushNamed(context, AppPages.logIn);
                 },
                 title: 'Get Started',
               ),

@@ -4,14 +4,14 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:pinput/pinput.dart';
 import 'package:project/core/assets/app_icons.dart';
+import 'package:project/core/routes/app_pages.dart';
 import 'package:project/core/theme/app_colors.dart';
 import 'package:project/core/widgets/custom_keyboard.dart';
 import 'package:project/features/auth/cubit/auth_cubit.dart';
 import 'package:project/features/auth/cubit/auth_state.dart';
-import 'package:project/features/auth/presentation/pages/complete_page.dart';
 
 class VerificationPage extends StatefulWidget {
-  final TextEditingController verifiedEmail;
+  final String verifiedEmail;
   const VerificationPage({super.key, required this.verifiedEmail});
 
   @override
@@ -87,7 +87,7 @@ class _VerificationPageState extends State<VerificationPage> {
                         ),
                         children: [
                           TextSpan(
-                            text: widget.verifiedEmail.text,
+                            text: widget.verifiedEmail,
                             style: TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.w400,
@@ -124,11 +124,9 @@ class _VerificationPageState extends State<VerificationPage> {
                           context,
                         ).showSnackBar(SnackBar(content: Text(state.message)));
 
-                        Navigator.pushAndRemoveUntil(
+                        Navigator.pushNamedAndRemoveUntil(
                           context,
-                          MaterialPageRoute(
-                            builder: (context) => const CompletePage(),
-                          ),
+                          AppPages.completeSignUp,
                           (route) => false,
                         );
                       }
@@ -137,7 +135,7 @@ class _VerificationPageState extends State<VerificationPage> {
                   builder: (context, state) {
                     return Pinput(
                       onCompleted: (pin) => context.read<AuthCubit>().verify(
-                        email: widget.verifiedEmail.text,
+                        email: widget.verifiedEmail,
                         otp: pin,
                       ),
                       enabled: false,

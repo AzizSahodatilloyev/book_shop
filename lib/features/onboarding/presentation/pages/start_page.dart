@@ -1,11 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:project/core/assets/app_images.dart';
+import 'package:project/core/routes/app_pages.dart';
 import 'package:project/core/theme/app_colors.dart';
 import 'package:project/core/widgets/app_buttons.dart';
-import 'package:project/features/auth/cubit/auth_cubit.dart';
-import 'package:project/features/auth/presentation/pages/login_page.dart';
-import 'package:project/features/auth/presentation/pages/signup_page.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
 class StartPage extends StatefulWidget {
@@ -122,15 +119,7 @@ class _StartPageState extends State<StartPage> {
               children: [
                 SplashButton(
                   onPressed: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (_) => BlocProvider.value(
-                          value: context.read<AuthCubit>(),
-                          child: const SignupPage(),
-                        ),
-                      ),
-                    );
+                    Navigator.pushNamed(context, AppPages.signUp);
                   },
                 ),
                 SplashButton(
@@ -138,15 +127,7 @@ class _StartPageState extends State<StartPage> {
                   title: 'Sign In',
                   titleColor: AppColors.primaryColor,
                   onPressed: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => BlocProvider(
-                          create: (context) => AuthCubit(),
-                          child: LoginPage(),
-                        ),
-                      ),
-                    );
+                    Navigator.pushNamed(context, AppPages.logIn);
                   },
                 ),
               ],

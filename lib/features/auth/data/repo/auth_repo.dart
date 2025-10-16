@@ -6,6 +6,7 @@ import 'package:project/core/services/error_handler.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class AuthRepo {
+  AuthRepo();
   Future<String> signUp({
     required String email,
     required String password,

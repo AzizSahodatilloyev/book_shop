@@ -3,10 +3,14 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:project/core/assets/app_icons.dart';
 import 'package:project/core/assets/app_images.dart';
+import 'package:project/core/routes/app_pages.dart';
+import 'package:project/core/services/dio_handler.dart';
 import 'package:project/core/theme/app_colors.dart';
 import 'package:project/core/widgets/app_buttons.dart';
-import 'package:project/features/home/presentation/cubit/special_offer_cubit.dart';
+import 'package:project/features/home/data/repos/home_repo_impl.dart';
+import 'package:project/features/home/presentation/cubit/home_cubit.dart';
 import 'package:project/features/home/presentation/pages/author_list_page.dart';
+import 'package:project/features/home/presentation/pages/topofweek_all_page.dart';
 import 'package:project/features/home/presentation/pages/vendors_page.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
@@ -53,12 +57,6 @@ class _HomePageState extends State<HomePage> {
     {"name": "Tess Gunty", "role": "Novelist", 'image': AppImages.author2},
     {"name": "Richard Per", "role": "Writer", 'image': AppImages.author3},
   ];
-
-  @override
-  void initState() {
-    super.initState();
-    context.read<SpecialOfferCubit>().getBooks();  
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -194,7 +192,12 @@ class _HomePageState extends State<HomePage> {
                   children: [
                     Padding(
                       padding: const EdgeInsets.only(right: 22),
-                      child: _sectionHeader("Top of Week", onSeeAll: () {}),
+                      child: _sectionHeader(
+                        "Top of Week",
+                        onSeeAll: () {
+                          Navigator.pushNamed(context, AppPages.topOfWeek);
+                        },
+                      ),
                     ),
 
                     SizedBox(height: 16),
@@ -279,12 +282,7 @@ class _HomePageState extends State<HomePage> {
                       child: _sectionHeader(
                         "Best Vendors",
                         onSeeAll: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) => VendorsPage(),
-                            ),
-                          );
+                          Navigator.pushNamed(context, AppPages.vendors);
                         },
                       ),
                     ),
@@ -329,11 +327,9 @@ class _HomePageState extends State<HomePage> {
                       child: _sectionHeader(
                         "Authors",
                         onSeeAll: () {
-                          Navigator.push(
+                          Navigator.pushNamed(
                             context,
-                            MaterialPageRoute(
-                              builder: (context) => AuthorListPage(),
-                            ),
+                            AppPages.authorsList
                           );
                         },
                       ),

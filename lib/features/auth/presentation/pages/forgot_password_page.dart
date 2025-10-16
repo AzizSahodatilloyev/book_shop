@@ -1,11 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:project/core/assets/app_icons.dart';
+import 'package:project/core/routes/app_pages.dart';
 import 'package:project/core/theme/app_colors.dart';
 import 'package:project/core/widgets/app_buttons.dart';
-import 'package:project/features/auth/cubit/auth_cubit.dart';
-import 'package:project/features/auth/presentation/pages/reset_password_page.dart';
 
 class ForgotPasswordPage extends StatefulWidget {
   const ForgotPasswordPage({super.key});
@@ -151,15 +149,7 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
             SizedBox(height: 50),
             AuthButton(
               onPressed: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => BlocProvider(
-                      create: (context) => AuthCubit(),
-                      child: ResetPasswordPage(),
-                    ),
-                  ),
-                );
+                Navigator.pushNamed(context, AppPages.resetPassword, );
               },
               title: 'Continue',
             ),

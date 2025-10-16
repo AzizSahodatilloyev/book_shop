@@ -53,18 +53,24 @@ class _HomePageState extends State<MainPage> {
           BottomNavigationBarItem(
             icon: SvgPicture.asset(
               AppIcons.homeFill,
-              color: currentIndex == 0
-                  ? AppColors.primaryColor
-                  : Colors.grey.shade500,
+              colorFilter: ColorFilter.mode(
+                currentIndex == 0
+                    ? AppColors.primaryColor
+                    : Colors.grey.shade500,
+                BlendMode.srcIn,
+              ),
             ),
             label: "Home",
           ),
           BottomNavigationBarItem(
             icon: SvgPicture.asset(
               AppIcons.menuFill,
-              color: currentIndex == 1
-                  ? AppColors.primaryColor
-                  : Colors.grey.shade500,
+              colorFilter: ColorFilter.mode(
+                currentIndex == 1
+                    ? AppColors.primaryColor
+                    : Colors.grey.shade500,
+                BlendMode.srcIn,
+              ),
             ),
             label: "Category",
           ),

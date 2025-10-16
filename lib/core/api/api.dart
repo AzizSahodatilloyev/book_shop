@@ -13,8 +13,22 @@ class Api {
   static const String verifyPasswordResetOtp =
       "$baseUrl/auth/verify-password-reset-otp";
   static const String resetPassword = "$baseUrl/auth/reset-password";
-  static const String books = "$baseUrl/books";
-  static const String categoryBooks = "$baseUrl/category/{category}";
+
+  // books
+  static const String search = "$baseUrl/search";
+  static const String specialOffers = "$baseUrl/books/offers";
+  static const String topOfWeek = "$baseUrl/top-of-week/";
+
+  // vendors
+  static const String vendors = "$baseUrl/vendors";
+  static const String vendorCategories = "$baseUrl/vendor-categories";
+
+  // authors
+  static const String authors = "$baseUrl/authors";
+
+
+  // categories
+  static const String categoryBooks = "$baseUrl/categories";
 
 
   // HEADERS

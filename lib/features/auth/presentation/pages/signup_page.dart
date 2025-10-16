@@ -3,12 +3,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:project/core/assets/app_icons.dart';
+import 'package:project/core/routes/app_pages.dart';
 import 'package:project/core/theme/app_colors.dart';
 import 'package:project/core/widgets/app_buttons.dart';
 import 'package:project/features/auth/cubit/auth_cubit.dart';
 import 'package:project/features/auth/cubit/auth_state.dart';
-import 'package:project/features/auth/presentation/pages/login_page.dart';
-import 'package:project/features/auth/presentation/pages/verification_page.dart';
 import 'package:project/features/auth/presentation/widgets/signup_formfields.dart';
 
 class SignupPage extends StatefulWidget {
@@ -217,16 +216,10 @@ class _SignupPageState extends State<SignupPage> {
                           context,
                         ).showSnackBar(SnackBar(content: Text(state.message)));
 
-                        Navigator.push(
+                        Navigator.pushNamed(
                           context,
-                          MaterialPageRoute(
-                            builder: (context) => BlocProvider(
-                              create: (context) => AuthCubit(),
-                              child: VerificationPage(
-                                verifiedEmail: _emailController,
-                              ),
-                            ),
-                          ),
+                          AppPages.verification,
+                          arguments: _emailController.text, 
                         );
                       }
                     },
@@ -271,15 +264,7 @@ class _SignupPageState extends State<SignupPage> {
                           ),
                           recognizer: TapGestureRecognizer()
                             ..onTap = () {
-                              Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (context) => BlocProvider(
-                                    create: (context) => AuthCubit(),
-                                    child: LoginPage(),
-                                  ),
-                                ),
-                              );
+                              Navigator.pushNamed(context, AppPages.logIn);
                             },
                         ),
                       ],

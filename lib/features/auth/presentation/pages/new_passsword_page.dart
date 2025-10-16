@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:project/core/assets/app_icons.dart';
+import 'package:project/core/routes/app_pages.dart';
 import 'package:project/core/widgets/app_buttons.dart';
 import 'package:project/features/auth/cubit/auth_cubit.dart';
 import 'package:project/features/auth/cubit/auth_state.dart';
-import 'package:project/features/auth/presentation/pages/new_password_complete_page.dart';
 import 'package:project/features/auth/presentation/widgets/reset_password_formfield.dart';
 
 class NewPassswordPage extends StatefulWidget {
@@ -45,11 +45,9 @@ class _NewPassswordPageState extends State<NewPassswordPage> {
         child: BlocConsumer<AuthCubit, AuthState>(
           listener: (context, state) {
             if (state is AuthSuccess) {
-              Navigator.pushReplacement(
+              Navigator.pushReplacementNamed(
                 context,
-                MaterialPageRoute(
-                  builder: (context) => const NewPasswordCompletePage(),
-                ),
+                AppPages.newPasswordComplete,
               );
             } else if (state is AuthError) {
               ScaffoldMessenger.of(

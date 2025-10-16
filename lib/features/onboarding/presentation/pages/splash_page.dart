@@ -1,10 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:project/core/assets/app_images.dart';
+import 'package:project/core/routes/app_pages.dart';
 import 'package:project/core/theme/app_colors.dart';
-import 'package:project/features/auth/cubit/auth_cubit.dart';
-import 'package:project/features/auth/presentation/pages/login_page.dart';
-import 'package:project/features/onboarding/presentation/pages/start_page.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class SplashPage extends StatefulWidget {
@@ -27,20 +24,15 @@ class _SplashPageState extends State<SplashPage> {
 
     await Future.delayed(Duration(seconds: 1));
     if (token != null) {
-      Navigator.pushAndRemoveUntil(
+      Navigator.pushNamedAndRemoveUntil(
         context,
-        MaterialPageRoute(builder: (context) => StartPage()),
+        AppPages.start,
         (route) => false,
       );
     } else {
-      Navigator.pushAndRemoveUntil(
+      Navigator.pushNamedAndRemoveUntil(
         context,
-        MaterialPageRoute(
-          builder: (context) => BlocProvider(
-            create: (context) => AuthCubit(),
-            child: LoginPage(),
-          ),
-        ),
+        AppPages.logIn,
         (route) => false,
       );
     }
