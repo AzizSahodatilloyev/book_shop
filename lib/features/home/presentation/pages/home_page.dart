@@ -1,17 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:project/core/assets/app_icons.dart';
 import 'package:project/core/assets/app_images.dart';
 import 'package:project/core/routes/app_pages.dart';
-import 'package:project/core/services/dio_handler.dart';
 import 'package:project/core/theme/app_colors.dart';
 import 'package:project/core/widgets/app_buttons.dart';
-import 'package:project/features/home/data/repos/home_repo_impl.dart';
-import 'package:project/features/home/presentation/cubit/home_cubit.dart';
-import 'package:project/features/home/presentation/pages/author_list_page.dart';
-import 'package:project/features/home/presentation/pages/topofweek_all_page.dart';
-import 'package:project/features/home/presentation/pages/vendors_page.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
 class HomePage extends StatefulWidget {
